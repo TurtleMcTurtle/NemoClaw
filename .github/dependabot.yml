@@ -14,3 +14,71 @@ updates:
       codeql-action:
         patterns:
           - "github/codeql-action/*"
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/.github/actions/ci-static-checks"
+      - "/agents/openclaw/managed-image-messaging-runtime"
+      - "/agents/openclaw/mcporter-runtime"
+      - "/agents/openclaw/openclaw-runtime"
+      - "/agents/openclaw/wechat-runtime"
+      - "/nemoclaw"
+      - "/tools/mcp-tool-discovery-runtime"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      npm-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "pip"
+    directory: "/agents/langchain-deepagents-code/profile-plugin"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      pip-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "gomod"
+    directory: "/managed-inference/images/llama-cpp/request-guard"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      gomod-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/"
+      - "/agents/hermes"
+      - "/agents/langchain-deepagents-code"
+      - "/managed-inference/images/llama-cpp"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      docker-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
