@@ -33,7 +33,7 @@
   "dependencies": {
     "execa": "^9.6.1",
     "json5": "^2.2.3",
-    "tar": "8.0.2",
+    "tar": "8.1.4",
     "yaml": "2.8.3"
   },
   "devDependencies": {
